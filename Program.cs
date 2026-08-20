@@ -19,7 +19,7 @@ namespace Laboratorio1
             flota.AgregarVehiculo(auto1);
             flota.AgregarVehiculo(camion1);
 
-            int opcion;
+            int opcion = 0;
 
             do
             {
@@ -27,8 +27,21 @@ namespace Laboratorio1
                 Console.WriteLine("1. Mostrar informacion de vehiculos");
                 Console.WriteLine("2. Calcular costo de viaje");
                 Console.WriteLine("3. Salir");
-                Console.Write("Seleccione una opcion: ");
-                opcion = int.Parse(Console.ReadLine());
+
+                bool opcionValida = false;
+                while (!opcionValida)
+                {
+                    try
+                    {
+                        Console.Write("Seleccione una opcion: ");
+                        opcion = int.Parse(Console.ReadLine());
+                        opcionValida = true;
+                    }
+                    catch
+                    {
+                        Console.WriteLine("Error: Ingrese un valor numerico valido.");
+                    }
+                }
 
                 switch (opcion)
                 {
@@ -54,13 +67,39 @@ namespace Laboratorio1
                             Console.WriteLine();
                         }
 
-                        Console.Write("Seleccione el numero del vehiculo: ");
-                        int index = int.Parse(Console.ReadLine()) - 1;
+                        int index = -1;
+                        bool indexValido = false;
+                        while (!indexValido)
+                        {
+                            try
+                            {
+                                Console.Write("Seleccione el numero del vehiculo: ");
+                                index = int.Parse(Console.ReadLine()) - 1;
+                                indexValido = true;
+                            }
+                            catch
+                            {
+                                Console.WriteLine("Error: Ingrese un valor numerico valido.");
+                            }
+                        }
 
                         if (index >= 0 && index < vehiculos.Count)
                         {
-                            Console.Write("Ingrese la distancia del viaje (km): ");
-                            double distancia = double.Parse(Console.ReadLine());
+                            double distancia = 0;
+                            bool distanciaValida = false;
+                            while (!distanciaValida)
+                            {
+                                try
+                                {
+                                    Console.Write("Ingrese la distancia del viaje (km): ");
+                                    distancia = double.Parse(Console.ReadLine());
+                                    distanciaValida = true;
+                                }
+                                catch
+                                {
+                                    Console.WriteLine("Error: Ingrese un valor numerico valido.");
+                                }
+                            }
 
                             double costoPorKm = 1.5;
                             double costoTotal = distancia * costoPorKm;
